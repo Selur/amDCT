@@ -3,6 +3,7 @@
 #
 # Changelog:
 #   (20241128) fix sharpTAmt typo
+#   (2026) asserts and messages match amDCT's ranges; sharpWPos/sharpTPos default to 5/7 (0 disabled sharpening)
 
 ###
 #  REQUIRED ROUTINES
@@ -56,7 +57,7 @@
 
 ###
 #  This routine takes a clip that has already had the luma deblocked and uses amDCTc to deblock the chroma.
-# Defaults amDCTc(quant=3, adapt=3, quality=4, shift=5, matrix=8, qtype=1, expand=0,  sharpWPos=5, sharpTPos=7, sharpWAmt=0,  sharpTAmt=0, cWarpToLuma=0, downSize=1, ncpu=1)
+# Defaults amDCTc(quant=3, adapt=quant, quality=4, shift=5, matrix=4, qtype=1, expand=0,  sharpWPos=5, sharpTPos=7, sharpWAmt=0,  sharpTAmt=0, cWarpToLuma=0, downSize=1, ncpu=1)
 Function amDCTc(clip clp, int "quant", int "adapt", int "quality", int "shift", int "matrix", int "qtype", int "expand", int  "sharpWPos", int "sharpTPos", int "sharpWAmt", int "sharpTAmt", int "cWarpToLuma", int "downSize", int "ncpu") {
 quant       = default( quant,        3 )  
 adapt       = default( adapt,    quant ) 
@@ -65,8 +66,8 @@ shift       = default( shift,        5 )
 matrix      = default( matrix,       4 )  
 qtype       = default( qtype,        1 )  
 expand      = default( expand,       0 )  
-sharpWPos   = default( sharpWPos,    0 )  
-sharpTPos   = default( sharpTPos,    0 )  
+sharpWPos   = default( sharpWPos,    5 )  
+sharpTPos   = default( sharpTPos,    7 )  
 sharpWAmt   = default( sharpWAmt,    0 )  
 sharpTAmt   = default( sharpTAmt,    0 )  
 cWarpToLuma = default( cWarpToLuma,  0 ) 
@@ -76,17 +77,17 @@ ncpu        = default( ncpu,         1 )
 
 Assert( ( quant       >= 0  &&  quant       <=  31 ) ? true : false, chr(10) + "'quant' wrong value! [0-31]" + chr(10))
 Assert( ( adapt       >= 0  &&  adapt       <=  31 ) ? true : false, chr(10) + "'adapt' wrong value! [0-31]" + chr(10))
-Assert( ( quality     >= 0  &&  quality     <=   4 ) ? true : false, chr(10) + "'quality' wrong value! [0-4]" + chr(10))
-Assert( ( shift       >= 1  &&  shift       <=   5 ) ? true : false, chr(10) + "'shift' wrong value! [1-4]" + chr(10))
-Assert( ( matrix      >= 1  &&  matrix      <= 110 ) ? true : false, chr(10) + "'matrix' wrong value! [1-110]" + chr(10))
-Assert( ( qtype       >= 0  &&  qtype       <=   4 ) ? true : false, chr(10) + "'qtype' wrong value! [0-4]" + chr(10))
+Assert( ( quality     >= 1  &&  quality     <=   6 ) ? true : false, chr(10) + "'quality' wrong value! [1-6]" + chr(10))
+Assert( ( shift       >= 0  &&  shift       <=   5 ) ? true : false, chr(10) + "'shift' wrong value! [0-5]" + chr(10))
+Assert( ( matrix      >= 0  &&  matrix      <= 255 ) ? true : false, chr(10) + "'matrix' wrong value! [0-255]" + chr(10))
+Assert( ( qtype       >= 1  &&  qtype       <=  24 ) ? true : false, chr(10) + "'qtype' wrong value! [1-24]" + chr(10))
 Assert( ( expand      >= 0  &&  expand      <=  31 ) ? true : false, chr(10) + "'expand' wrong value! [0-31]" + chr(10))
-Assert( ( sharpWPos   >= 0  &&  sharpWPos   <=   5 ) ? true : false, chr(10) + "'sharpWPos' wrong value! [5-7]" + chr(10))
-Assert( ( sharpTPos   >= 0  &&  sharpTPos   <=   7 ) ? true : false, chr(10) + "'sharpTPos' wrong value! [5-7]" + chr(10))
+Assert( ( sharpWPos   >= 0  &&  sharpWPos   <=   7 ) ? true : false, chr(10) + "'sharpWPos' wrong value! [0-7]" + chr(10))
+Assert( ( sharpTPos   >= 0  &&  sharpTPos   <=   7 ) ? true : false, chr(10) + "'sharpTPos' wrong value! [0-7]" + chr(10))
 Assert( ( sharpWAmt   >= 0  &&  sharpWAmt   <=  31 ) ? true : false, chr(10) + "'sharpWAmt' wrong value! [0-31]" + chr(10))
 Assert( ( sharpTAmt   >= 0  &&  sharpTAmt   <=  31 ) ? true : false, chr(10) + "'sharpTAmt' wrong value! [0-31]" + chr(10))
 Assert( ( cWarpToLuma >= 0  &&  cWarpToLuma <=   8 ) ? true : false, chr(10) + "'cWarpToLuma' wrong value! [0-8]" + chr(10))
-Assert( ( downSize    >= 1  &&  downSize    <=   5 ) ? true : false, chr(10) + "'downSize' wrong value! [1-4]" + chr(10))
+Assert( ( downSize    >= 1  &&  downSize    <=   4 ) ? true : false, chr(10) + "'downSize' wrong value! [1-4]" + chr(10))
 Assert( ( ncpu        >= 1  &&  ncpu        <=   4 ) ? true : false, chr(10) + "'ncpu' wrong value! [1-4]" + chr(10))
 Assert( ( clp.width   == m16(clp.width)            ) ? true : false, chr(10) + "'clip width'  must be a multiple of 16" + chr(10))
 Assert( ( clp.height  == m16(clp.height)           ) ? true : false, chr(10) + "'clip height' must be a multiple of 16" + chr(10))

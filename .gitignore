@@ -426,3 +426,18 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Local notes for Claude, not part of the repository
+docs/
+CLAUDE.md
+
+# Meson build output
+build/
+builddir/
+kt/
+wheelhouse/
+dist/
+plugin/
+__pycache__/
+*.whl
+*.y4m

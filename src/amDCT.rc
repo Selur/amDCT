@@ -1,0 +1,31 @@
+#include <winver.h>
+#include "version.hpp"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION AMDCT_VERSION_MAJOR, AMDCT_VERSION_MINOR, AMDCT_VERSION_PATCH, 0
+PRODUCTVERSION AMDCT_VERSION_MAJOR, AMDCT_VERSION_MINOR, AMDCT_VERSION_PATCH, 0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "CompanyName", "Selur"
+      VALUE "FileDescription", "amDCT: adaptive DCT deblocking and sharpening for AviSynth+ and VapourSynth"
+      VALUE "FileVersion", AMDCT_VERSION
+      VALUE "InternalName", "amDCT"
+      VALUE "LegalCopyright", "(c) 2017-2019 Jim Conklin, 2024 Ferenc Pinter, 2026 Selur, GPL v2+"
+      VALUE "OriginalFilename", "amDCT.dll"
+      VALUE "ProductName", "amDCT"
+      VALUE "ProductVersion", AMDCT_VERSION
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
